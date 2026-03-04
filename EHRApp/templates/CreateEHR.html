@@ -1,0 +1,87 @@
+{% load static %}
+<html>
+<head>
+<title>CEC-ABE</title>
+<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="{% static 'style.css' %}"/>
+ <script LANGUAGE="Javascript" >
+function validate(){
+	var x=document.forms["f1"]["t1"].value;
+	var y=document.forms["f1"]["t2"].value;
+	var c=document.forms["f1"]["t3"].value;
+	
+	if(x == null || x==""){
+		window.alert("Heart condition must be enter");
+		document.f1.t1.focus();
+		return false;
+	}
+	if(y == null || y==""){
+		window.alert("Description must be enter");
+		document.f1.t2.focus();
+		return false;
+	}
+	if(c == null || c==""){
+		window.alert("Prescription must be enter");
+		document.f1.t3.focus();
+		return false;
+	}
+	
+	return true;
+}
+		
+	
+	</script>
+</head>
+<body>
+<div id="wrapper">
+	<div id="header">
+		<div id="logo">
+			<center><font size="4" color="yellow">Lightweight Secure and Transparent Ensemble Learning for Integrity-Preserved Health Records</font></center>
+		</div>
+		<div id="slogan">
+			
+		</div>
+	</div>
+	<div id="menu">
+		<ul><center>
+		<li><a href="{% url 'TrainML' %}">Train ML Algorithms</a></li>
+      <li><a href="{% url 'CreateEHR' %}">Create EHR</a></li>
+	   <li><a href="{% url 'ViewEHR' %}">View EHR</a></li>
+	  <li><a href="{% url 'index' %}">Logout</a></li>		
+		</center></ul>
+<br class="clearfix" />
+				</div>
+			
+	<div id="splash">
+		<img class="pic" src="{% static 'images/investor.jpg' %}" width="870" height="230" alt="" />
+	</div>	
+			<center>
+<form name="f1" method="post" action={% url 'CreateEHRAction' %} OnSubmit="return validate()">
+	{% csrf_token %}<br/>
+   <h3><b>Create EHR Screen</b></h3>
+   
+	<font size="" color="blue"><center>{{ data|safe }}</center></font>
+						
+						<table align="center" width="80" >
+
+						{{ data1|safe }}
+			 <tr><td><font size="" color="black">Heart&nbsp;Condition</font></td><td><input type="text" name="t1" style="font-family: Comic Sans MS" size="70"/></td></tr>
+         
+		  
+		<tr><td><font size="" color="black">Description</font></td><td><input type="text" name="t2" style="font-family: Comic Sans MS" size="50"/></td></tr>
+
+		
+		<tr><td><font size="" color="black">Prescription</font></td><td><input type="text" name="t3" style="font-family: Comic Sans MS" size="60"/></td></tr>
+
+		
+		         
+			<tr><td></td><td><input type="submit" value="Submit">
+			</td>
+			</table>
+			<br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>
+				</div>	
+					
+				</div>
+				
+	</body>
+</html>

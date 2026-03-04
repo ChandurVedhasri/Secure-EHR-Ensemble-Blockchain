@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+db.sqlite3
+.env
+
+# Node
+node_modules/
+
+# Zip files
+*.zip
+
+# OS files
+.DS_Store
+Thumbs.db
